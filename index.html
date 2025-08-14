@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Joshua Cundangan · Social Media Specialist</title>
+  <meta name="description" content="Portfolio website for Joshua Cundangan — social media & digital creator. Work, skills, resume, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10;
+      --bg-soft:#11121a;
+      --card:#141625;
+      --text:#e6e6f0;
+      --muted:#a5a6b0;
+      --brand-1:#7c3aed; /* violet */
+      --brand-2:#22d3ee; /* cyan */
+      --brand-3:#60a5fa; /* blue */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background:linear-gradient(180deg, #0a0b10 0%, #0b0c10 50%, #0a0c14 100%); color:var(--text);}
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92%); margin:0 auto}
+    header.nav{
+      position:sticky; top:0; z-index:20; backdrop-filter: blur(10px);
+      background: linear-gradient(90deg, rgba(20,22,37,.75), rgba(12,14,24,.55));
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.5px}
+    .brand .logo{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background: conic-gradient(from 210deg at 50% 50%, var(--brand-1), var(--brand-2), var(--brand-3), var(--brand-1)); box-shadow: var(--shadow)}
+    .brand .logo span{font-weight:800}
+    nav a{opacity:.85; padding:8px 12px; border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,.06); opacity:1}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,var(--brand-1),var(--brand-3)); color:white; font-weight:600; box-shadow:0 10px 20px rgba(96,165,250,.25)}
+
+    /* HERO */
+    .hero{padding:72px 0 40px; position:relative; overflow:hidden}
+    .hero::after{content:""; position:absolute; inset:0; background: radial-gradient( 800px 400px at 90% -10%, rgba(124,58,237,.25), transparent 60%), radial-gradient( 600px 400px at -10% 10%, rgba(34,211,238,.15), transparent 60% ); pointer-events:none}
+    .hero-wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:36px; align-items:center}
+    .tag{display:inline-flex; gap:8px; align-items:center; padding:6px 10px; border-radius:999px; background:rgba(124,58,237,.14); color:#d6ccff; font-weight:600; border:1px solid rgba(124,58,237,.35)}
+    .title{font-size: clamp(32px, 5vw, 56px); line-height:1.02; margin:10px 0}
+    .subtitle{color:var(--muted); font-size: clamp(16px, 1.8vw, 18px)}
+    .cta-row{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap}
+    .ghost{border:1px solid rgba(255,255,255,.14); padding:10px 16px; border-radius:12px; font-weight:600; background:#0f1117}
+
+    .pfp{background:linear-gradient(135deg, rgba(124,58,237,.25), rgba(34,211,238,.15)); border:1px solid rgba(255,255,255,.08); border-radius:24px; padding:18px; box-shadow:var(--shadow)}
+    .pfp img{width:100%; border-radius:18px; aspect-ratio: 1/1; object-fit:cover;}
+    .socials{display:flex; gap:12px; margin-top:14px}
+    .ico{width:38px; height:38px; display:grid; place-items:center; border-radius:12px; background:#10131a; border:1px solid rgba(255,255,255,.08)}
+    .ico:hover{transform: translateY(-2px); transition: .2s;}
+
+    /* SECTIONS */
+    section{padding:56px 0}
+    h2.section-title{font-size: clamp(24px, 3.4vw, 36px); margin:0 0 18px}
+    .section-sub{color:var(--muted); margin-bottom:26px}
+
+    /* ABOUT */
+    .about{display:grid; grid-template-columns: 1fr 1fr; gap:28px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:22px; box-shadow: var(--shadow)}
+    .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:#0e111a; border:1px solid rgba(255,255,255,.08)}
+
+    /* SKILLS */
+    .skills{display:grid; grid-template-columns:repeat(6,1fr); gap:12px}
+    .skill{padding:10px 12px; border-radius:12px; background:#0f1117; border:1px solid rgba(255,255,255,.07); text-align:center; font-weight:600}
+    @media (max-width:860px){
+      .hero-wrap{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .skills{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* TIMELINE */
+    .timeline{position:relative; margin:8px 0 0 0}
+    .timeline::before{content:""; position:absolute; left:10px; top:0; bottom:0; width:2px; background: linear-gradient(var(--brand-2), var(--brand-1))}
+    .tl-item{position:relative; margin-left:36px; padding:14px 14px 16px; background:#0f1117; border:1px solid rgba(255,255,255,.08); border-radius:14px; margin-bottom:14px}
+    .tl-item::before{content:""; position:absolute; left:-28px; top:16px; width:14px; height:14px; border-radius:50%; background:linear-gradient(var(--brand-2), var(--brand-1)); box-shadow:0 0 0 4px #0b0c10}
+
+    /* PROJECTS */
+    .projects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .project{border:1px solid rgba(255,255,255,.08); background:#0f1117; border-radius:16px; overflow:hidden; display:flex; flex-direction:column}
+    .project .thumb{aspect-ratio: 16/10; background:linear-gradient(135deg, rgba(96,165,250,.18), rgba(124,58,237,.18));}
+    .project .pcontent{padding:16px}
+    .project .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+
+    @media (max-width:960px){
+      .projects{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .projects{grid-template-columns:1fr}
+    }
+
+    /* CONTACT */
+    form.contact{display:grid; gap:12px}
+    .in{background:#0e1118; border:1px solid rgba(255,255,255,.08); padding:12px 14px; border-radius:12px; color:var(--text)}
+    textarea.in{min-height:120px; resize:vertical}
+
+    footer{padding:28px 0 46px; color:var(--muted); text-align:center}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">🌐</span>
+        <span>Joshua Cundangan</span>
+      </a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="#contact">Let’s work</a>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-wrap">
+        <div>
+          <span class="tag">Digital Creator · Social Media Specialist</span>
+          <h1 class="title">I help brands tell stories that <span style="background:linear-gradient(90deg,var(--brand-2),var(--brand-1)); -webkit-background-clip:text; background-clip:text; color:transparent">stop the scroll</span>.</h1>
+          <p class="subtitle">I’m a creative and hardworking person who loves anything about social media, digital marketing, and design. I enjoy making posts that catch attention, editing photos and videos, and coming up with ideas that make content more engaging. I know how to use different social media platforms and design tools, and I’m always excited to learn new skills to improve my work.</p>
+          <div class="cta-row">
+            <a class="btn" href="#projects">View work</a>
+            <a class="ghost" href="#contact">Contact me</a>
+            <a class="ghost" href="#resume" title="Download resume">Download CV</a>
+          </div>
+          <div class="socials" aria-label="social links">
+            <a class="ico" href="https://facebook.com" target="_blank" rel="noreferrer" title="Facebook">&#x1F426;</a>
+            <a class="ico" href="https://instagram.com" target="_blank" rel="noreferrer" title="Instagram">&#x1F4F8;</a>
+            <a class="ico" href="https://tiktok.com" target="_blank" rel="noreferrer" title="TikTok">&#x1F3AC;</a>
+            <a class="ico" href="https://x.com" target="_blank" rel="noreferrer" title="X / Twitter">&#x1F426;</a>
+          </div>
+        </div>
+        <div class="pfp">
+          <!-- Replace the src below with your actual photo path or URL.
+               If you have the file locally, try putting it in the same folder and using src="photo.jpg" -->
+               <img src="kai.jpg"Portrait of Joshua Cundangan" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p class="section-sub">Currently taking <strong>B.S. in Information Technology</strong> at <strong>STI West Negros University</strong> (2021–2025). Passionate about content strategy, graphic design, and multimedia editing. Confident, dedicated, and always eager to learn.</p>
+      <div class="about">
+        <div class="card">
+          <h3>What I do</h3>
+          <div class="grid-3" style="margin-top:10px">
+            <div class="chip">Content Strategy</div>
+            <div class="chip">Social Media Mgmt</div>
+            <div class="chip">Graphic Design</div>
+            <div class="chip">Short‑form Video</div>
+            <div class="chip">Basic SEO</div>
+            <div class="chip">Branding Concepts</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quick Stats</h3>
+          <ul>
+            <li>Based in Bacolod City, Negros Occidental, Philippines</li>
+            <li>Languages: English, Tagalog</li>
+            <li>Tools: Canva, Photoshop, Illustrator, CapCut / Premiere</li>
+            <li>Web: HTML, CSS, basic JavaScript</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-sub">A blend of creative and technical skills for social growth.</p>
+      <div class="skills">
+        <div class="skill">Digital Marketing</div>
+        <div class="skill">Content Calendars</div>
+        <div class="skill">Brand Awareness</div>
+        <div class="skill">Analytics Reading</div>
+        <div class="skill">Graphic Design</div>
+        <div class="skill">Multimedia Editing</div>
+        <div class="skill">Copywriting</div>
+        <div class="skill">Community Mgmt</div>
+        <div class="skill">Basic SEO</div>
+        <div class="skill">Web Basics (HTML/CSS)</div>
+        <div class="skill">Canva / PS / AI</div>
+        <div class="skill">Office Tools</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">Mock campaigns and school projects focused on audience engagement and brand awareness.</p>
+      <div class="projects">
+        <article class="project">
+          <div class="thumb"></div>
+          <div class="pcontent">
+            <h3>Campus Awareness Campaign</h3>
+            <p>Developed a 4‑week content calendar, produced static + short‑form assets, and tracked engagement improvements.</p>
+            <div class="tags">
+              <span class="chip">Strategy</span>
+              <span class="chip">IG Reels</span>
+              <span class="chip">Canva</span>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb"></div>
+          <div class="pcontent">
+            <h3>Poster & Infographics Set</h3>
+            <p>Designed a cohesive set of posters/infographics for an academic event, maintaining brand consistency.</p>
+            <div class="tags">
+              <span class="chip">Graphic Design</span>
+              <span class="chip">Illustrator</span>
+              <span class="chip">Branding</span>
+            </div>
+          </div>
+        </article>
+        <article class="project">
+          <div class="thumb"></div>
+          <div class="pcontent">
+            <h3>Promo Video Edits</h3>
+            <p>Edited short promotional videos optimized for vertical platforms with quick hooks and on‑trend sound.</p>
+            <div class="tags">
+              <span class="chip">Editing</span>
+              <span class="chip">CapCut</span>
+              <span class="chip">Short‑form</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <strong>Social Media & Digital Marketing (Academic Projects)</strong> · 2021–2025
+          <p>Created mock campaigns for school projects focusing on engagement, reach, and brand awareness.</p>
+        </div>
+        <div class="tl-item">
+          <strong>Graphic Design</strong> · 2021–2025
+          <p>Designed posters, infographics, and digital materials using Canva, Photoshop, and Illustrator.</p>
+        </div>
+        <div class="tl-item">
+          <strong>Multimedia Editing</strong> · 2021–2025
+          <p>Edited short videos and promotional content with clean cuts, motion text, and platform‑native formats.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <strong>Bachelor of Science in Information Technology</strong> — STI West Negros University · 2021–2025
+          <p>Hands‑on experience in programming, web fundamentals, IT systems, and digital creativity.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Let’s build something that your audience will love. Reach out for collaborations, internships, or freelance work.</p>
+      <div class="about">
+        <div class="card">
+          <h3>Details</h3>
+          <ul>
+            <li>📍 Bacolod City, Negros Occidental, Philippines</li>
+            <li>📞 +63 967 198 7148</li>
+            <li>✉️ pableo15026@gmail.com</li>
+            <li>🧑‍💻 @ur.kaiisback</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Send a message</h3>
+          <form class="contact" action="mailto:pableo15026@gmail.com" method="post">
+            <input class="in" name="name" placeholder="Your name" required />
+            <input class="in" type="email" name="email" placeholder="Email" required />
+            <textarea class="in" name="message" placeholder="Tell me about your project…" required></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="y"></span> Joshua Cundangan · Built with pure HTML & CSS</div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
